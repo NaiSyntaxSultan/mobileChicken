@@ -7,12 +7,10 @@ export async function addHistory(item) {
   arr.unshift(item);
   await AsyncStorage.setItem(HKEY, JSON.stringify(arr));
 }
-
 export async function getHistory() {
   const raw = await AsyncStorage.getItem(HKEY);
   return raw ? JSON.parse(raw) : [];
 }
-
 export async function clearHistory() {
   await AsyncStorage.removeItem(HKEY);
 }
